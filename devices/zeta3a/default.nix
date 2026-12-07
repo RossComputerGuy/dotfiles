@@ -259,17 +259,7 @@ in
 
   programs.obs-studio = {
     enable = true;
-    # OBS upstream gates the NVENC plugin to x86_64 only, so on aarch64 it never
-    # builds and no NVENC encoders show up — even though the RTX 5070 + driver
-    # provide libnvidia-encode here. Add aarch64 to the plugin's allowed arches.
-    package = (pkgs.obs-studio.override { cudaSupport = true; }).overrideAttrs (old: {
-      postPatch = (old.postPatch or "") + ''
-        substituteInPlace plugins/CMakeLists.txt \
-          --replace-fail \
-            'add_obs_plugin(obs-nvenc PLATFORMS WINDOWS LINUX ARCHITECTURES x64 x86_64)' \
-            'add_obs_plugin(obs-nvenc PLATFORMS WINDOWS LINUX ARCHITECTURES x64 x86_64 aarch64)'
-      '';
-    });
+    package = pkgs.obs-studio.override { cudaSupport = true; };
     plugins = with pkgs.obs-studio-plugins; [
       wlrobs
     ];
