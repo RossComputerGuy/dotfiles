@@ -60,6 +60,8 @@
 
   services.tailscale.enable = true;
 
+  programs.tmux.enable = true;
+
   environment.systemPackages = with pkgs; [
     fd
     ripgrep

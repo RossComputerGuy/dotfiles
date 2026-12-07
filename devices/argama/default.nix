@@ -16,6 +16,7 @@
     ./media.nix
     ./monitoring.nix
     ./passwords.nix
+    ./photos.nix
     ./secrets.nix
     ./web.nix
     ./yubikey.nix

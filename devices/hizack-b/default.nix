@@ -29,11 +29,12 @@
   # the ross.firefoxConfigPath default, unlike zeta3a.
   ross.firefoxProfilePath = "1cf0ubjk.default-1710463219262";
 
-  boot.binfmt.emulatedSystems = [
-    "x86_64-linux"
-    "i686-linux"
-    "i386-linux"
-  ];
+  virtualisation.brackish.builders.puredarwin = {
+    enable = true;
+    system = "aarch64-darwin";
+    root = "${inputs.brackish.packages.${pkgs.stdenv.hostPlatform.system}.puredarwin-rootfs}";
+  };
+  users.users.ross.extraGroups = [ "brackish" ];
 
   # 16 GB is this machine's bottleneck; compressed RAM swap stretches usable
   # memory cheaply (zstd is ~free on the M1 Pro) and keeps the binary cache,

@@ -29,6 +29,15 @@
 
   nix.settings.auto-optimise-store = true;
 
+  # mimic-rt serves a disk image to a board as an SD card over USB. Mimic
+  # builds for aarch64 and x86_64 only.
+  environment.systemPackages = lib.optionals (
+    pkgs.stdenv.hostPlatform.isAarch64 || pkgs.stdenv.hostPlatform.isx86_64
+  ) [ pkgs.mimic-rt ];
+  services.udev.packages = lib.optionals (
+    pkgs.stdenv.hostPlatform.isAarch64 || pkgs.stdenv.hostPlatform.isx86_64
+  ) [ pkgs.mimic-rt ];
+
   nix.gc = {
     automatic = true;
     options = "--delete-older-than 30d";

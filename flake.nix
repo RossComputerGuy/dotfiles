@@ -56,6 +56,17 @@
       url = "git+https://git.lilithsemi.com/LilithSemi/chock.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mimic = {
+      url = "git+https://git.lilithsemi.com/LilithSemi/mimic";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # The base is PureDarwin-staging, not the LilithSemi fork that Brackish
+    # names by default.
+    brackish = {
+      url = "git+https://git.lilithsemi.com/LilithSemi/brackish";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.puredarwin.url = "git+ssh://git@github.com/PureDarwin/PureDarwin-staging.git?submodules=1";
+    };
     # Puts qBittorrent in a network namespace whose only route out is the
     # Mullvad tunnel. It has no inputs of its own.
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
@@ -137,6 +148,7 @@
         nur = nur.overlays.default;
         apple-silicon = nixos-apple-silicon.overlays.default;
         chock = inputs.chock.overlays.default;
+        mimic = inputs.mimic.overlays.default;
         default = (
           final: prev: {
             # Ross's fork adds a libcosmic editing and censoring UI, so this
@@ -450,16 +462,6 @@
               }
             );
 
-            # chock's test/broker/git_push.zig drives a real git push against a
-            # server in the test and gives the askpass helper 8 seconds to
-            # answer. Under the load of the build sandbox on aarch64 the
-            # helper does not answer in time, and the test fails with
-            # "expected 1, found 0". chock's own CI runs the suite, so skip
-            # it here until the timing is fixed upstream.
-            chock = prev.chock.overrideAttrs (_: {
-              doCheck = false;
-            });
-
             # argama runs paperless. One of its tests depends on the clock and
             # the machine's time zone, and it fails with "AssertionError: 8 !=
             # 7" whenever the two disagree about the date.
@@ -552,6 +554,8 @@
           inputs.vpn-confinement.nixosModules.default
           inputs.chock.nixosModules.chock-daemon
         ];
+        hizack-b.extraModules = [ inputs.brackish.nixosModules.default ];
+        zeta3a.extraModules = [ inputs.brackish.nixosModules.default ];
       };
 
       users = [ "ross" ];

@@ -14,6 +14,7 @@ zeta3a. Mobile suits are endpoints, ships are infrastructure.
 | `dns.nix`        | blocky and unbound, and the `.nix` zone         |
 | `git.nix`        | Forgejo                                         |
 | `documents.nix`  | Paperless                                       |
+| `photos.nix`     | Immich                                          |
 
 The client half lives in `modules/backup.nix`, which every Linux machine gets.
 A machine turns it on with `ross.backup.enable`.
@@ -59,6 +60,7 @@ they cannot drift apart.
 | `grafana.argama.nix`    | Grafana     | Authelia |
 | `prometheus.argama.nix` | Prometheus  | Authelia |
 | `paperless.argama.nix`  | Paperless   | Authelia |
+| `immich.argama.nix`     | Immich      | its own  |
 | `dns.argama.nix`        | blocky      | Authelia |
 | `jellyfin.argama.nix`   | Jellyfin    | its own  |
 | `backup.argama.nix`     | restic      | its own  |

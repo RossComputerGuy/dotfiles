@@ -374,7 +374,10 @@ in
   # Glacier runs a raw qemu microVM here and later passes the KC705 via VFIO.
   # /dev/kvm for the user, or qemu drops to TCG. VFIO pins all guest RAM, so the
   # qemu process needs a high memlock. No hugepages.
-  users.users.ross.extraGroups = [ "kvm" ];
+  users.users.ross.extraGroups = [
+    "kvm"
+    "brackish"
+  ];
   security.pam.loginLimits = [
     {
       domain = "@kvm";
@@ -412,11 +415,11 @@ in
 
   #hardware.tenstorrent.enable = true;
 
-  boot.binfmt.emulatedSystems = [
-    "x86_64-linux"
-    "i686-linux"
-    "i386-linux"
-  ];
+  virtualisation.brackish.builders.puredarwin = {
+    enable = true;
+    system = "aarch64-darwin";
+    root = "${inputs.brackish.packages.${pkgs.stdenv.hostPlatform.system}.puredarwin-rootfs}";
+  };
 
   # Initrd
   boot.initrd.availableKernelModules = [

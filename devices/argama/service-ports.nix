@@ -43,6 +43,14 @@
       auth = "none";
     };
 
+    # The Immich phone application talks to an API and follows no login page,
+    # so a forward check would break the backup of every phone. Its own
+    # accounts stay the boundary, the same as Jellyfin.
+    immich = {
+      port = 2283;
+      auth = "none";
+    };
+
     # OpenBao has its own tokens, and it is where Authelia's own secrets come
     # from, so it must answer before Authelia starts.
     vault = {
