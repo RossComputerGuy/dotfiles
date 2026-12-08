@@ -427,6 +427,20 @@
               }
             );
 
+            # glib 2.90.1 builds with -Werror=sign-conversion under clang, and
+            # glib/tests/string.c passes an int to a gchar. On aarch64 char is
+            # unsigned, so clang rejects the line and the build stops. The
+            # native build uses gcc and stays cached.
+            glib = prev.glib.overrideAttrs (
+              f: p: {
+                env =
+                  p.env
+                  // lib.optionalAttrs final.stdenv.hostPlatform.useLLVM {
+                    NIX_CFLAGS_COMPILE = p.env.NIX_CFLAGS_COMPILE + " -Wno-error=sign-conversion";
+                  };
+              }
+            );
+
             # sqlite 3.54.0's devtest suite fails test/waliter.test under
             # clang, 2 errors out of ~991k. The native build passes it and
             # stays cached. Here sqlite reaches pkgsLLVM only as a build tool:
