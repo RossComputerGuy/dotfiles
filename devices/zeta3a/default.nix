@@ -408,7 +408,7 @@ in
   virtualisation.brackish.builders.puredarwin = {
     enable = true;
     system = "aarch64-darwin";
-    root = "${inputs.brackish.packages.${pkgs.stdenv.hostPlatform.system}.puredarwin-rootfs}";
+    root = "${inputs.brackish.packages.${pkgs.stdenv.hostPlatform.system}.puredarwin-cocoa-rootfs}";
   };
 
   # Initrd
