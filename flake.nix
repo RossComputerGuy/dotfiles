@@ -427,6 +427,32 @@
               }
             );
 
+            # hydra-queue-runner and hydra-builder take their source and their
+            # vendored crates from this package. Their Harmonia crate stops on
+            # an ActivityType that it does not know, and the build fails with
+            # "No discriminant in enum 'ActivityType' matches the value
+            # '10113'". This commit bumps Harmonia to a revision that maps an
+            # unknown type to Unknown. Use nixpkgs' hydra again once it has
+            # that bump.
+            hydra = prev.hydra.overrideAttrs (
+              f: p: {
+                version = "0-unstable-2026-12-08";
+                src = final.fetchFromGitHub {
+                  owner = "NixOS";
+                  repo = "hydra";
+                  rev = "090e5fea6ffb6d5a1ce0e6fb903f74b870d7d044";
+                  hash = "sha256-Zu2Aj1RPiQ/D2JE8OaGoh7rDpsrYHe8krFx7mRICaYo=";
+                };
+                passthru = p.passthru // {
+                  cargoDeps = final.rustPlatform.fetchCargoVendor {
+                    inherit (f) src;
+                    name = "hydra-${f.version}";
+                    hash = "sha256-U47rS7TiIcQbabOJs1yixH5YVslepcrUWy7Ed9SXSGM=";
+                  };
+                };
+              }
+            );
+
             # glib 2.90.1 builds with -Werror=sign-conversion under clang, and
             # glib/tests/string.c passes an int to a gchar. On aarch64 char is
             # unsigned, so clang rejects the line and the build stops. The
