@@ -517,10 +517,15 @@
             #
             # nixpkgs already removes two flaky tests from this package the same
             # way, so this follows that list rather than inventing a mechanism.
+            #
+            # test_polling_mode_works waits on a file watcher inside the build
+            # sandbox and fails with "Expected 'apply_async' to have been
+            # called" when the machine is busy.
             paperless-ngx = prev.paperless-ngx.overrideAttrs (
               f: p: {
                 disabledTestPaths = p.disabledTestPaths ++ [
                   "src/documents/tests/test_consumer.py::TestConsumer::testNormalOperation"
+                  "src/documents/tests/test_management_consumer.py::TestCommandWatchPolling::test_polling_mode_works"
                 ];
               }
             );
