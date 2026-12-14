@@ -36,6 +36,10 @@
     # The FydeTab Duo work is not upstream yet.
     nixos-hardware-fydetab.url = "github:RossComputerGuy/nixos-hardware/feat/fydetabduo-kernel-patches";
     disko.url = "github:nix-community/disko";
+    x1e-nixos-config = {
+      url = "github:kuruczgy/x1e-nixos-config";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     nixvim = {
       url = "github:nix-community/nixvim";
@@ -557,6 +561,7 @@
         argama = "aarch64-linux";
         zeta3a = "aarch64-linux";
         hizack-b = "aarch64-linux";
+        methuss = "aarch64-linux";
         jegan = "riscv64-linux";
         age = "aarch64-linux";
         jeda = "aarch64-linux";

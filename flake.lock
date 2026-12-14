@@ -1386,7 +1386,8 @@
         "shuba-cursors": "shuba-cursors",
         "stylix": "stylix",
         "systems": "systems_2",
-        "vpn-confinement": "vpn-confinement"
+        "vpn-confinement": "vpn-confinement",
+        "x1e-nixos-config": "x1e-nixos-config"
       }
     },
     "rust-overlay": {
@@ -1694,6 +1695,26 @@
       "original": {
         "owner": "Maroka-chan",
         "repo": "VPN-Confinement",
+        "type": "github"
+      }
+    },
+    "x1e-nixos-config": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1784626139,
+        "narHash": "sha256-nRRlnGDNHB4yRqsWK5pYX89nV8J+l1uPMFOoWPjq6LA=",
+        "owner": "kuruczgy",
+        "repo": "x1e-nixos-config",
+        "rev": "0b46072347252f83d40439f4a95d9d1fa37d6cf8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kuruczgy",
+        "repo": "x1e-nixos-config",
         "type": "github"
       }
     },
