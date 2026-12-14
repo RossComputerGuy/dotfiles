@@ -69,7 +69,7 @@
     brackish = {
       url = "git+https://git.lilithsemi.com/LilithSemi/brackish";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.puredarwin.url = "git+ssh://git@github.com/PureDarwin/PureDarwin-staging.git?submodules=1";
+      inputs.puredarwin.url = "git+https://github.com/PureDarwin/PureDarwin?submodules=1";
     };
     # Puts qBittorrent in a network namespace whose only route out is the
     # Mullvad tunnel. It has no inputs of its own.
@@ -99,6 +99,10 @@
     base16-schemes = {
       url = "github:tinted-theming/schemes";
       flake = false;
+    };
+    crychic = {
+      url = "github:crychic-dev/crychic";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -143,6 +147,7 @@
       nixvim,
       lanzaboote,
       stylix,
+      crychic,
       ...
     }@inputs:
     let
@@ -153,6 +158,7 @@
         apple-silicon = nixos-apple-silicon.overlays.default;
         chock = inputs.chock.overlays.default;
         mimic = inputs.mimic.overlays.default;
+        crychic = inputs.crychic.overlays.default;
         default = (
           final: prev: {
             # Ross's fork adds a libcosmic editing and censoring UI, so this

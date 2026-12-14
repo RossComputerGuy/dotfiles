@@ -26,6 +26,7 @@ in
     fastfetch
     tree-sitter
     gcc
+    crychic
   ];
   home.stateVersion = "24.05";
   # On unstable nixpkgs, home-manager's release string lags nixpkgs; the skew is

@@ -172,19 +172,17 @@
     "corecrypto-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795112745,
-        "narHash": "sha256-hcW5BdOku+XFbCuvbmXA/LVS3dThpyhZewCMuk2FCX4=",
-        "owner": "Vali0004",
-        "repo": "corecrypto",
-        "rev": "fa94ec601f8d6b3a2a39b974f29c5acaf8a9fa2d",
-        "type": "github"
+        "path": "./external/corecrypto",
+        "type": "path"
       },
       "original": {
-        "owner": "Vali0004",
-        "repo": "corecrypto",
-        "rev": "fa94ec601f8d6b3a2a39b974f29c5acaf8a9fa2d",
-        "type": "github"
-      }
+        "path": "./external/corecrypto",
+        "type": "path"
+      },
+      "parent": [
+        "brackish",
+        "puredarwin"
+      ]
     },
     "corecrypto-src_2": {
       "flake": false,
@@ -237,6 +235,28 @@
       "original": {
         "owner": "ipetkov",
         "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crychic": {
+      "inputs": {
+        "flake-parts": "flake-parts_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1797275401,
+        "narHash": "sha256-Cri3ftqg1mmzN4rgRM0k7tmVdzhpftd8z87YZxgj5Z4=",
+        "owner": "crychic-dev",
+        "repo": "crychic",
+        "rev": "33e39df0ad5afe233e488cdd852604b3bce66a15",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crychic-dev",
+        "repo": "crychic",
         "type": "github"
       }
     },
@@ -423,6 +443,27 @@
     "flake-parts_2": {
       "inputs": {
         "nixpkgs-lib": [
+          "crychic",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_3": {
+      "inputs": {
+        "nixpkgs-lib": [
           "determinate",
           "nix",
           "nixpkgs"
@@ -441,7 +482,7 @@
         "url": "https://flakehub.com/f/hercules-ci/flake-parts/0.1"
       }
     },
-    "flake-parts_3": {
+    "flake-parts_4": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
       },
@@ -459,7 +500,7 @@
         "type": "github"
       }
     },
-    "flake-parts_4": {
+    "flake-parts_5": {
       "inputs": {
         "nixpkgs-lib": [
           "nixvim",
@@ -480,7 +521,7 @@
         "type": "github"
       }
     },
-    "flake-parts_5": {
+    "flake-parts_6": {
       "inputs": {
         "nixpkgs-lib": [
           "nur",
@@ -501,7 +542,7 @@
         "type": "github"
       }
     },
-    "flake-parts_6": {
+    "flake-parts_7": {
       "inputs": {
         "nixpkgs-lib": [
           "stylix",
@@ -524,7 +565,7 @@
     },
     "flake-utils": {
       "inputs": {
-        "systems": "systems"
+        "systems": "systems_2"
       },
       "locked": {
         "lastModified": 1705309234,
@@ -798,7 +839,7 @@
     "mimic": {
       "inputs": {
         "asix": "asix",
-        "flake-parts": "flake-parts_3",
+        "flake-parts": "flake-parts_4",
         "flakever": "flakever_3",
         "nixpkgs": [
           "nixpkgs"
@@ -823,7 +864,7 @@
     "nix": {
       "inputs": {
         "bdwgc": "bdwgc",
-        "flake-parts": "flake-parts_2",
+        "flake-parts": "flake-parts_3",
         "git-hooks-nix": "git-hooks-nix",
         "nixpkgs": "nixpkgs_9",
         "nixpkgs-23-11": "nixpkgs-23-11",
@@ -1213,7 +1254,7 @@
     },
     "nixvim": {
       "inputs": {
-        "flake-parts": "flake-parts_4",
+        "flake-parts": "flake-parts_5",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -1237,7 +1278,7 @@
     },
     "nur": {
       "inputs": {
-        "flake-parts": "flake-parts_5",
+        "flake-parts": "flake-parts_6",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -1259,21 +1300,17 @@
     "pd-sb-key": {
       "flake": false,
       "locked": {
-        "dir": "nix/secureboot/no-key",
-        "lastModified": 1795915119,
-        "narHash": "sha256-TC+1I6ksWKvVdhAq+prOFp1DVpwM+7PUz7nmfxGJr8U=",
-        "owner": "LilithSemi",
-        "repo": "PureDarwin",
-        "rev": "e54ebf05165d743bd803675ee652923f1f0bd5fa",
-        "type": "github"
+        "path": "./nix/secureboot/no-key",
+        "type": "path"
       },
       "original": {
-        "dir": "nix/secureboot/no-key",
-        "owner": "LilithSemi",
-        "repo": "PureDarwin",
-        "rev": "e54ebf05165d743bd803675ee652923f1f0bd5fa",
-        "type": "github"
-      }
+        "path": "./nix/secureboot/no-key",
+        "type": "path"
+      },
+      "parent": [
+        "brackish",
+        "puredarwin"
+      ]
     },
     "pd-sb-key_2": {
       "flake": false,
@@ -1322,19 +1359,19 @@
         "xnu-loader": "xnu-loader"
       },
       "locked": {
-        "lastModified": 1796658203,
-        "narHash": "sha256-965iiuAbqtGfjy4Ntp+b1NwuVxy3IVPRGZ/5DGnzaoc=",
+        "lastModified": 1797233931,
+        "narHash": "sha256-rrWU9As57wxdpWQ3CyeLyZOk8ZG2USSlmUwu3hon2wE=",
         "ref": "refs/heads/main",
-        "rev": "2b35d63ae49ebf142dfbd38d23b20a1b42cd2670",
-        "revCount": 2490,
+        "rev": "37aa1bf7ac26b17fa62f9d4c22433b0975fba8a0",
+        "revCount": 1836,
         "submodules": true,
         "type": "git",
-        "url": "ssh://git@github.com/PureDarwin/PureDarwin-staging.git"
+        "url": "https://github.com/PureDarwin/PureDarwin"
       },
       "original": {
         "submodules": true,
         "type": "git",
-        "url": "ssh://git@github.com/PureDarwin/PureDarwin-staging.git"
+        "url": "https://github.com/PureDarwin/PureDarwin"
       }
     },
     "puredarwin_2": {
@@ -1369,6 +1406,7 @@
         "brackish": "brackish",
         "chock": "chock",
         "cosmic-manager": "cosmic-manager",
+        "crychic": "crychic",
         "darwin": "darwin",
         "determinate": "determinate",
         "disko": "disko",
@@ -1385,7 +1423,7 @@
         "nur": "nur",
         "shuba-cursors": "shuba-cursors",
         "stylix": "stylix",
-        "systems": "systems_2",
+        "systems": "systems_3",
         "vpn-confinement": "vpn-confinement",
         "x1e-nixos-config": "x1e-nixos-config"
       }
@@ -1455,7 +1493,7 @@
         "base16-helix": "base16-helix",
         "base16-vim": "base16-vim",
         "firefox-gnome-theme": "firefox-gnome-theme",
-        "flake-parts": "flake-parts_6",
+        "flake-parts": "flake-parts_7",
         "gnome-shell": "gnome-shell",
         "nixpkgs": [
           "nixpkgs"
@@ -1487,6 +1525,21 @@
     },
     "systems": {
       "locked": {
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_2": {
+      "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
         "owner": "nix-systems",
@@ -1500,7 +1553,7 @@
         "type": "github"
       }
     },
-    "systems_2": {
+    "systems_3": {
       "locked": {
         "lastModified": 1689347949,
         "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
@@ -1723,11 +1776,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1792426596,
-        "narHash": "sha256-wIoUvHjCV2TXM/4uVChr+av77hMlsRHJB5AFLostA4U=",
+        "lastModified": 1797228609,
+        "narHash": "sha256-FL5+7VjCwjg2/yuuGAIZwm05V68JcEI1jTO9L1NStYQ=",
         "owner": "PureDarwin",
         "repo": "xnu-loader",
-        "rev": "2e0ccce2bd88eec1194e78eaeb46a91601478555",
+        "rev": "69ae6c8d40c9807e5d0dca16f46806cd0abb3929",
         "type": "github"
       },
       "original": {
