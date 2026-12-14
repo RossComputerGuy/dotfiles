@@ -220,6 +220,8 @@ in
   # plasma-apply-lookandfeel.
   stylix.targets.gnome.enable = false;
   stylix.targets.kde.enable = false;
+  # OpenCode 2 ignores programs.opencode.tui, which is all this target sets.
+  stylix.targets.opencode.enable = false;
 
   # The gtk target turns gtk.enable on by itself, which contradicts the gate
   # above and stops the evaluation. It also brings in the theme, the icons and

@@ -137,7 +137,7 @@ in
     # it on the machine, a rescue shell has no way to compute that answer and no
     # network to fetch the tool. See the README.
     yubikey-personalization
-    nvtopPackages.nvidia
+    nvtop
     dsview
     openfpgaloader
     openocd
