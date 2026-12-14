@@ -320,6 +320,14 @@
     # Pull a path from cache.nixos.org if it is there. It is faster than a
     # local build of the same path.
     useSubstitutes = true;
+
+    # Evaluating a NixOS system with a pkgsLLVM kernel needs more than the 4096
+    # MiB default for one worker, and Hydra gives up with "exceeded the memory
+    # budget even when run alone". The budget is workers times max-memory-size.
+    extraConfig = ''
+      evaluator_workers = 4
+      evaluator_max_memory_size = 12288
+    '';
   };
 
   # The queue runner no longer builds by itself. This agent runs the builds on
