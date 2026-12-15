@@ -331,6 +331,10 @@
     evaluator_max_memory_size = 12288;
   };
 
+  # The default log limit is 64 MiB, and the PureDarwin builds write more than
+  # that before they finish.
+  services.hydra.queueRunner.settings.maxLogSize = 256 * 1024 * 1024;
+
   # The queue runner no longer builds by itself. This agent runs the builds on
   # this machine and dials the runner over gRPC. The endpoint listens on the
   # loopback interface alone, so no remote machine can reach it. maxJobs
