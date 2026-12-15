@@ -540,6 +540,27 @@
               }
             );
 
+            # ZFS 2.4.5 on Linux 6.18 deadlocks when a file is written through
+            # a shared mapping, written with pwrite and synced at the same
+            # time. nix-daemon does all three, and it has hung zeta3a twice.
+            # zpl_write_cache_pages waits for writeback with the folio locked,
+            # while that writeback needs a range lock held by a writer who
+            # waits for the same folio. See openzfs/zfs issue 20227.
+            #
+            # This is the 6.18 half of the proposed fix, bf21a0b on the
+            # wrouesnel fork. Drop it once a release carries the fix.
+            linuxKernel = prev.linuxKernel // {
+              packages = prev.linuxKernel.packages // {
+                linux_6_18 = prev.linuxKernel.packages.linux_6_18.extend (
+                  _: kp: {
+                    zfs_2_4 = kp.zfs_2_4.overrideAttrs (o: {
+                      patches = (o.patches or [ ]) ++ [ ./pkgs/patches/zfs-writeback-folio-lock.patch ];
+                    });
+                  }
+                );
+              };
+            };
+
           }
         );
       };
