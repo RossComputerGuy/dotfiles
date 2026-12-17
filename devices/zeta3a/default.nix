@@ -75,6 +75,12 @@ let
     # holds ~3.6GB of KV and leaves headroom for the compute buffer and a second
     # model. ubatch 2048 halves the compute buffer and keeps prefill fast.
     "glm4.7-flash:30b-a3b" = {
+      # cpu-moe would put every expert on the CPU and cancel n-cpu-moe. Each
+      # expert layer on the GPU takes about 0.4GB at this Q5 quant, so 42 keeps
+      # 5 of 47 layers there. Lower it until VRAM is nearly full, and raise it
+      # on an OOM.
+      cpu-moe = null;
+      n-cpu-moe = 42;
       ctx-size = 65536;
       batch-size = 2048;
       ubatch-size = 2048;
@@ -90,12 +96,15 @@ let
     ctx-size = 135168;
     batch-size = 4096;
     ubatch-size = 4096;
+    cpu-moe = true;
   };
   llamaModelsPreset = pkgs.writeText "llama-models.ini" (
     lib.generators.toINI { } (
       lib.mapAttrs (
         name: m:
-        llamaSharedDefaults // m.preset // (llamaModelOverrides.${name} or { }) // { alias = name; }
+        lib.filterAttrs (_: v: v != null) (
+          llamaSharedDefaults // m.preset // (llamaModelOverrides.${name} or { }) // { alias = name; }
+        )
       ) llamaModels
     )
   );
@@ -181,10 +190,10 @@ in
       min-p = 0.0;
       top-k = 20;
       fit = "off";
-      # batch-size / ubatch-size / ctx-size / n-gpu-layers are set per-model in
-      # the preset INI (see llamaSharedDefaults / llamaModelOverrides). Passing
-      # them here would let the router override every child's per-model value.
-      cpu-moe = true;
+      # batch-size / ubatch-size / ctx-size / n-gpu-layers / cpu-moe are set
+      # per-model in the preset INI (see llamaSharedDefaults /
+      # llamaModelOverrides). Passing them here would let the router override
+      # every child's per-model value.
       # build 11960 removed the get_datetime built-in; get_info is the
       # read-only replacement (OS/cwd). Date/time comes from the MCP `time`
       # server declared above.
