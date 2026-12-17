@@ -496,6 +496,9 @@ in
 
   systemd.tmpfiles.rules = [
     "d /var/lib/restic-argama 0700 resticremote resticremote -"
+    # llama.cpp does not call madvise, so the default leaves its weights on 64K
+    # pages. With 64K base pages a huge page is 512MB.
+    "w /sys/kernel/mm/transparent_hugepage/enabled - - - - always"
   ];
 
   # Decode streams the weights across all four NUMA nodes. Page migration by the
