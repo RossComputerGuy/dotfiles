@@ -489,6 +489,13 @@ in
     "d /var/lib/restic-argama 0700 resticremote resticremote -"
   ];
 
+  # Decode streams the weights across all four NUMA nodes. Page migration by the
+  # scanner only moves pages that numa = "distribute" has placed already.
+  boot.kernel.sysctl."kernel.numa_balancing" = 0;
+
+  # schedutil let a core idle near 1GHz between the short bursts of decode.
+  powerManagement.cpuFreqGovernor = "performance";
+
   # No ross.remoteBuild here on purpose. This machine has 128 cores and 512GB
   # against argama's 64, so a build sent there finishes later than one kept
   # here. Nix cannot be told "local first" either: with distributedBuilds on,
