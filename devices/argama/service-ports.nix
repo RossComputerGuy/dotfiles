@@ -136,5 +136,12 @@
       port = 5000;
       auth = "none";
     };
+
+    # A Samsung television does not trust argama's certificate authority and
+    # lets nobody add one. Its Jellyfin application connects here instead.
+    jellyfin-tv = {
+      port = 8096;
+      auth = "none";
+    };
   };
 }
